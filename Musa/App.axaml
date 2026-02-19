@@ -1,0 +1,36 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Musa"
+             x:Class="Musa.App">
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <FontFamily x:Key="MusaFontFamily">avares://MusaKeyboards/Assets/Fonts/DushanMusaAlphabet-Regular.otf#Dushan Musa Alphabet</FontFamily>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme  />
+        <Style Selector="Button.keybutton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{Binding BgClr}" />
+            <Setter Property="Foreground" Value="{Binding FgClr}" />
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="LightGray" />
+        </Style>
+
+        <Style Selector="Button.keyboardtoggle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="White" />
+        </Style>
+        <Style Selector="Button.keyboardtoggle /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="LightGray" />
+        </Style>
+        <Style Selector="ComboBox:pressed /template/ Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="Gray" />
+        </Style>
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+    </Application.Styles>
+</Application>

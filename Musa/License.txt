@@ -1,0 +1,17 @@
+SOFTWARE DISCLAIMER AND LICENSE AGREEMENT
+
+This software is copyrighted by Polyglot Software Limited (New Zealand) and is protected by law. 
+
+The software is provided "as is," without any express or implied warranty. In no event shall the author, Polyglot Software Limited (New Zealand), its affiliates, or any of their respective directors, officers, employees, or agents be held liable for any damages, including but not limited to, direct, indirect, special, incidental or consequential damages or other losses arising out of the use of or inability to use the software.
+
+By using this software, you agree to the following terms:
+
+1. Permission is granted for personal and commercial use.
+2. No part of the software may be copied, modified, distributed, or used to create derivative works without the express permission of the author. All rights in the software, including all ownership rights are reserved and remain with Polyglot Software Limited (New Zealand) or its corresponding owners.
+3. This license must accompany any distribution of the software.
+
+Failure to abide by these terms can result in termination of this license, upon which you must destroy all copies of the software in your possession.
+
+This Agreement shall be governed by and construed in accordance with the laws of New Zealand, without regard to its principles of conflicts of law. You agree to submit to the exclusive jurisdiction of any State or Federal court located in New Zealand, and waive any jurisdictional, venue, or inconvenient forum objections to such courts, to the extent the parties are permitted under applicable law to agree to such a selection of venue.
+
+Use of this software indicates your acceptance of this license agreement and disclaimer. 

@@ -1,0 +1,258 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Musa.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Musa.Views.MainWindow"
+        xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" 
+        xmlns:utilities="clr-namespace:Musa.Utilities"
+        xmlns:viewModels="clr-namespace:Musa.ViewModels"
+        xmlns:views="clr-namespace:Musa.Views"
+        xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Runtime"
+        xmlns:customTitleBars="clr-namespace:Musa.Views.CustomTitleBars"
+        xmlns:converters="clr-namespace:Musa.Converters"
+        xmlns:core="clr-namespace:Musa.Core"
+        Width="{Binding WinW}"
+        Height="{Binding WinH}"
+        ClientSize="{Binding WinSz, Mode=OneWayToSource}"
+        Icon="/Assets/musalogo_1.gif"
+        utilities:LayoutUpdatedCommandBehavior.Command="{Binding LUCm}"
+        x:CompileBindings="True"
+        Title="Musa Keyboards"
+        Background="Black"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        IsActive="{Binding IsVwAct, Mode=OneWayToSource}"
+        Topmost = "True"
+		WindowStartupLocation="Manual"
+        x:DataType="viewModels:MainViewModel">
+
+    <Window.Resources>
+        <converters:StringToColorConverter x:Key="StringToColor"/>
+        <converters:FontSizeConverter x:Key="FontSizeConverter"/>
+        <converters:BoolToFontWeightConverter x:Key="BoolToFontWeightConverter"/>
+        <converters:ButtonContentTemplateConverter x:Key="ButtonContentTemplateConverter"/>
+        <DataTemplate x:Key="DefaultKeyTemplate" x:DataType="core:MusaCharMetadata">
+            <TextBlock Text="{Binding DisText}"
+                       Padding="0 0 0 0"
+                       Margin=" 0 0 0 0"
+                       ClipToBounds="False"
+                       VerticalAlignment="Center"
+                       FontWeight="{Binding IsBold, Converter={StaticResource BoolToFontWeightConverter}}"
+                       >
+                <TextBlock.FontSize>
+                    <MultiBinding Converter="{StaticResource FontSizeConverter}">
+                        <Binding Path="TDC.FSz" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=views:MainWindow}"/>
+                        <Binding Path="FzSzMd"/>
+                    </MultiBinding>
+                </TextBlock.FontSize>
+            </TextBlock>
+        </DataTemplate>
+        <DataTemplate x:Key="SpaceKeyTemplate">
+            <Canvas Width="20" Height="20">
+                <Path Stroke="Black" StrokeThickness="3" Data="M 0,20 H 20" />
+                <Path Stroke="Black" StrokeThickness="3" Data="M 0,20 V 15" />
+                <Path Stroke="Black" StrokeThickness="3" Data="M 20,20 V 15" />
+            </Canvas>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Restore size" Command="{Binding ResWSzCm}" />
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Window.Styles>
+        <Style Selector="Border.Engraved">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <SkewTransform AngleX="0" AngleY="0" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+            <Setter Property="BoxShadow" Value="-1 -1 1 0 Black, 1 1 1 0 White" />
+        </Style>
+    </Window.Styles>
+
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+
+
+    <DockPanel HorizontalAlignment="Stretch"
+               VerticalAlignment="Stretch"
+               Name="ContentWrapper">
+        <customTitleBars:WindowsTitleBar IsSeamless="True"></customTitleBars:WindowsTitleBar>
+    <Grid Name="LayoutGrid">
+        <Popup IsOpen="{Binding IsPopVis}" Placement="Center" PlacementTarget="ContentWrapper">
+            <Border Background="#404040" Padding="30 10" CornerRadius="10" BorderBrush="LightGray" BorderThickness="2">
+                <StackPanel>
+                    <StackPanel.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Background" Value="LightGray"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="DarkGray"/>
+                        </Style>
+                    </StackPanel.Styles>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Foreground="White" Text="Password: "/>
+                        <TextBlock Foreground="White" Text="{Binding NId}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Popup>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.4*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="{Binding KbRH}"/>
+        </Grid.RowDefinitions>
+
+        <edit:TextEditor
+            Background="White" Name="InputTextBox" FontSize="24" Margin="3 0 3 3" Padding="3 0 3 0"
+            FontFamily="{Binding InFF}"
+            Foreground="#000080"
+            WordWrap="True"
+            IsKeyboardFocusWithin="{Binding IsInpF, Mode=OneWayToSource}"
+             >
+            <edit:TextEditor.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Clear Text" Command="{Binding ClInpTCmd}" />
+                    <MenuItem Header="Copy" Command="{Binding $parent[edit:TextEditor].Copy}"/>
+                    <MenuItem Header="Paste" Command="{Binding $parent[edit:TextEditor].Paste}"/>
+                </ContextMenu>
+            </edit:TextEditor.ContextMenu>
+        </edit:TextEditor>
+
+        <Border Grid.Row="1" Background="#404040" Padding="3 0">
+            <DockPanel>
+                <ComboBox Name="LeftComboBox"
+                          DockPanel.Dock="Left"
+                          ItemsSource="{Binding InpTp, Mode=OneWay}"
+                          SelectedItem="{Binding SelIn}"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Center"
+                          Padding="5 2">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DisplayName}" Margin="0" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.Styles>
+                        <Style Selector="ComboBoxItem">
+                            <Setter Property="Padding" Value="5 2" />
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </ComboBox.Styles>
+                </ComboBox>
+
+                <ComboBox Name="RightComboBox"
+                          DockPanel.Dock="Right"
+                          ItemsSource="{Binding FN}"
+                          SelectedItem="{Binding SelFn}"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Center"
+                          Padding="5 2">
+                    <ComboBox.Styles>
+                        <Style Selector="ComboBoxItem">
+                            <Setter Property="Padding" Value="5 2" />
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </ComboBox.Styles>
+                </ComboBox>
+
+                <Border HorizontalAlignment="Center"
+                        VerticalAlignment="Stretch"
+                        Margin="10 0"
+                        Padding="5 0"
+                        Background="Gray"
+                        MinWidth="25"
+                        CornerRadius="5">
+                    <TextBlock Text="{Binding CurPK}"
+                               FontFamily="{StaticResource MusaFontFamily}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               ClipToBounds="False"
+                               FontSize="15"
+                               Foreground="Black"
+                               Padding="0"
+                               Margin="0"/>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="#404040">
+            <Button
+                Classes="keyboardtoggle"
+                    Margin="3 0"
+                    Padding="0 4"
+                    Content="{Binding SHBT}"
+                    Command="{Binding TgKbCm}"
+                    IsVisible="{Binding IsSHBtnVis}"
+                    HorizontalAlignment="Stretch"
+                    VerticalContentAlignment="Center"
+                    HorizontalContentAlignment="Center"/>
+        </Border>
+
+        <Border Grid.Row="3" Background="#404040" Padding="3">
+            <ItemsControl 
+                ItemsSource="{Binding KbRw}"
+                utilities:SizeObserver.ObservedHeight="{Binding Path=KbHt, Mode=OneWayToSource}"
+               
+                IsVisible="{Binding IsKbVis}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Classes="keybutton"
+                                Command="{Binding Path=TDC.KpCm, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=views:MainWindow}}"
+                                CommandParameter="{Binding }"
+                                Focusable="False"
+                                Padding="0"
+                                Margin="0"
+                                FontSize="24"
+                                FontFamily="{StaticResource MusaFontFamily}"
+                                Background="{Binding BgClr}"
+                                Foreground="{Binding FgClr}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                IsVisible = "{Binding !IsHid}"
+                                Tag="{Binding KbId}"
+                                ClipToBounds="False"
+                                utilities:SizeObserver.ObservedHeight="{Binding Path=TDC.BHt, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=views:MainWindow}, Mode=OneWayToSource}">
+                                <ContentControl
+                                    Margin="0"
+                                    Padding="0"
+                                    ClipToBounds="False"
+                                    Content="{Binding}"
+                                    ContentTemplate="{Binding Converter={StaticResource ButtonContentTemplateConverter}}">
+                                </ContentControl>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <utilities:GridItemsPanel utilities:GridHelpers.Rdfs="{Binding Path=TDC.Rdfs, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=views:MainWindow}}"
+                                        utilities:GridHelpers.Cdfs="{Binding Path=TDC.Cdfs, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=views:MainWindow}}" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </Border>
+    </Grid>
+    </DockPanel>
+</Window>
